@@ -1,0 +1,21 @@
+# ==============================================================================
+# Smart QA System for Customer Service - Dependencies
+# ==============================================================================
+
+# Core Deep Learning & Machine Learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Computer Vision & Real-Time Tracking
+opencv-python>=4.8.0
+
+# CRITICAL: Explicitly pinned to 0.10.5 to avoid Windows lazy-loading C++ DLL crashes
+mediapipe==0.10.5
+
+# Numerical & Image Processing
+numpy>=1.24.0
+Pillow>=9.5.0
+
+# Utilities, Progress Bars & Visualization
+tqdm>=4.65.0
+matplotlib>=3.7.0
