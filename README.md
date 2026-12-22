@@ -21,25 +21,25 @@ The project separates **Computer Vision (`cv_module`)** from **Deep Learning (`d
 
 ## Table of Contents
 
-- [Overview & Target Classes](#-overview--target-classes)
-- [End-to-End Project Pipeline](#-end-to-end-project-pipeline)
+- [Overview & Target Classes](#overview--target-classes)
+- [End-to-End Project Pipeline](#end-to-end-project-pipeline)
   - [1. Data & Training Pipeline](#1-data--training-pipeline)
   - [2. Real-Time Inference Pipeline](#2-real-time-inference-pipeline)
   - [3. Computer Vision Frame Pipeline](#3-computer-vision-frame-pipeline)
-- [System Architecture](#-system-architecture)
-- [Current Production Model & Results](#-current-production-model--results)
-- [Key Features](#-key-features)
-- [Project Structure](#-project-structure)
-- [Installation](#-installation)
-- [Model Weights Setup](#-model-weights-setup)
-- [Usage](#-usage)
+- [System Architecture](#system-architecture)
+- [Current Production Model & Results](#current-production-model--results)
+- [Key Features](#key-features)
+- [Project Structure](#project-structure)
+- [Installation](#installation)
+- [Model Weights & Colab Bundle Setup](#model-weights--colab-bundle-setup)
+- [Usage](#usage)
   - [Streamlit Dashboard (`app.py`)](#streamlit-dashboard-apppy)
   - [OpenCV Live HUD (`main.py`)](#opencv-live-hud-mainpy)
   - [Standalone Module CLIs](#standalone-module-clis)
-- [Model Training (Local / Google Colab)](#-model-training-local--google-colab)
-- [CLI Options Reference](#-cli-options-reference)
-- [Configuration Reference (`config.py`)](#-configuration-reference-configpy)
-- [Dependency Pinning & Troubleshooting](#-dependency-pinning--troubleshooting)
+- [Model Training (Local / Google Colab)](#model-training-local--google-colab)
+- [CLI Options Reference](#cli-options-reference)
+- [Configuration Reference (`config.py`)](#configuration-reference-configpy)
+- [Dependency Pinning & Troubleshooting](#dependency-pinning--troubleshooting)
 
 ---
 
@@ -300,15 +300,21 @@ pip install ultralytics huggingface_hub
 
 ---
 
-## Model Weights Setup
+## Model Weights & Colab Bundle Setup
 
-Large model weights (`.pth`) and dataset/bundle archives (`.rar`, `.zip`) are excluded from Git via `.gitignore`.
+Large model weights (`.pth`) and dataset/bundle archives (`.rar`, `.zip`) are excluded from Git via `.gitignore` and hosted on Google Drive:
 
-Before running inference, place your trained checkpoint at:
+| Asset | Size | Description | Download |
+|---|---|---|---|
+| **`emotion_model.pth`** | ~15.6 MB | Trained `hsemotion_b0` checkpoint (`Val Macro-F1: 90.02%`, `Val Acc: 90.76%`) | [Google Drive](https://drive.google.com/file/d/1X1xVCzimwXlS45mclK_w4n1CNstzrqog/view?usp=sharing) |
+| **`colab_code.zip`** | ~53 KB | Packaged `shared/` + `dl_module/` bundle for uploading to Google Colab | [Google Drive](https://drive.google.com/file/d/1B-jQKIlmTuWbCCYW5rGrLrYcd4zIerpi/view?usp=sharing) |
+| **All Release Assets** | — | Google Drive folder containing both files above | [Open Folder](https://drive.google.com/drive/folders/1uKhE6qhBoHavCyOaXyCPyRsQd9gLQbHm) |
+
+After downloading `emotion_model.pth`, place it at:
 ```text
 dl_module/checkpoints/emotion_model.pth
 ```
-You can train a fresh checkpoint using `dl_module/training/train.py` (or the Colab notebook referenced in `train colab.txt`), or download your team's shared checkpoint into that path.
+You can also train a fresh checkpoint using `dl_module/training/train.py` or the Colab notebook linked in [`train colab.txt`](train%20colab.txt).
 
 ---
 
