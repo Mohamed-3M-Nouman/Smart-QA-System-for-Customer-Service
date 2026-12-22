@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" role="img" aria-label="Animated End-to-End Pipeline Diagram">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111a2e"/>
+    </linearGradient>
+    <linearGradient id="lineFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .flow-dash {
+        stroke-dasharray: 8 8;
+        animation: dashMove 1.4s linear infinite;
+      }
+      .flow-dash-slow {
+        stroke-dasharray: 6 6;
+        animation: dashMove 2.2s linear infinite;
+      }
+      @keyframes dashMove {
+        from { stroke-dashoffset: 32; }
+        to { stroke-dashoffset: 0; }
+      }
+      .node-pulse {
+        animation: softPulse 3.2s ease-in-out infinite;
+      }
+      @keyframes softPulse {
+        0%, 100% { stroke-opacity: 0.45; }
+        50% { stroke-opacity: 0.95; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#pbg)" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Section Label 1: Live Inference -->
+  <text x="42" y="38" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#38bdf8">
+    ●  REAL-TIME INFERENCE PIPELINE
+  </text>
+  <text x="1158" y="38" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="11" fill="#64748b">
+    Zero Cross-Imports (CV ⇄ shared/schemas.py ⇄ DL)
+  </text>
+
+  <!-- Animated connectors (top row) -->
+  <path id="c1" d="M214,104 L268,104" stroke="#38bdf8" stroke-width="2.5" class="flow-dash" fill="none"/>
+  <path id="c2" d="M448,104 L502,104" stroke="#22d3ee" stroke-width="2.5" class="flow-dash" fill="none"/>
+  <path id="c3" d="M682,104 L736,104" stroke="#10b981" stroke-width="2.5" class="flow-dash" fill="none"/>
+  <path id="c4" d="M916,104 L970,104" stroke="#f59e0b" stroke-width="2.5" class="flow-dash" fill="none"/>
+
+  <!-- Moving light dots -->
+  <circle r="4.5" fill="#7dd3fc" filter="url(#glow)">
+    <animateMotion dur="1.4s" repeatCount="indefinite" path="M214,104 L268,104"/>
+  </circle>
+  <circle r="4.5" fill="#67e8f9" filter="url(#glow)">
+    <animateMotion dur="1.4s" begin="0.35s" repeatCount="indefinite" path="M448,104 L502,104"/>
+  </circle>
+  <circle r="4.5" fill="#6ee7b7" filter="url(#glow)">
+    <animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M682,104 L736,104"/>
+  </circle>
+  <circle r="4.5" fill="#fcd34d" filter="url(#glow)">
+    <animateMotion dur="1.4s" begin="1.05s" repeatCount="indefinite" path="M916,104 L970,104"/>
+  </circle>
+
+  <!-- Arrow heads -->
+  <polygon points="268,99 278,104 268,109" fill="#38bdf8"/>
+  <polygon points="502,99 512,104 502,109" fill="#22d3ee"/>
+  <polygon points="736,99 746,104 736,109" fill="#10b981"/>
+  <polygon points="970,99 980,104 970,109" fill="#f59e0b"/>
+
+  <!-- Node 1: Input -->
+  <g transform="translate(42, 62)">
+    <rect width="172" height="84" rx="12" fill="#131e34" stroke="#38bdf8" stroke-width="1.3" class="node-pulse"/>
+    <text x="86" y="34" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#f8fafc">1. Input Frame</text>
+    <text x="86" y="55" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#94a3b8">Webcam / Video</text>
+    <text x="86" y="71" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b">or Uploaded Image</text>
+  </g>
+
+  <!-- Node 2: CV Module -->
+  <g transform="translate(276, 62)">
+    <rect width="172" height="84" rx="12" fill="#131e34" stroke="#22d3ee" stroke-width="1.3" class="node-pulse"/>
+    <text x="86" y="34" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#f8fafc">2. cv_module</text>
+    <text x="86" y="55" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#67e8f9">MediaPipe / YOLO</text>
+    <text x="86" y="71" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b">5% Pad + Optional CLAHE</text>
+  </g>
+
+  <!-- Node 3: DL Module -->
+  <g transform="translate(510, 62)">
+    <rect width="172" height="84" rx="12" fill="#112924" stroke="#10b981" stroke-width="1.6" class="node-pulse"/>
+    <text x="86" y="34" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#f8fafc">3. dl_module</text>
+    <text x="86" y="55" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#6ee7b7">hsemotion_b0 + TTA</text>
+    <text x="86" y="71" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">Temp Scaling + Softmax</text>
+  </g>
+
+  <!-- Node 4: Smoothing -->
+  <g transform="translate(744, 62)">
+    <rect width="172" height="84" rx="12" fill="#131e34" stroke="#f59e0b" stroke-width="1.3" class="node-pulse"/>
+    <text x="86" y="34" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#f8fafc">4. EMA Smoother</text>
+    <text x="86" y="55" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#fcd34d">α = 0.3 Temporal</text>
+    <text x="86" y="71" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b">Reduces frame flicker</text>
+  </g>
+
+  <!-- Node 5: UI -->
+  <g transform="translate(978, 62)">
+    <rect width="180" height="84" rx="12" fill="#131e34" stroke="#a78bfa" stroke-width="1.3" class="node-pulse"/>
+    <text x="90" y="34" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#f8fafc">5. Live Output</text>
+    <text x="90" y="55" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#c4b5fd">Streamlit Dashboard</text>
+    <text x="90" y="71" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b">or OpenCV HUD</text>
+  </g>
+
+  <!-- Vertical connector feeding trained model into dl_module -->
+  <path d="M1076,240 L1076,188 Q1076,174 1062,174 L610,174 Q596,174 596,160 L596,152" fill="none" stroke="#10b981" stroke-width="2" class="flow-dash-slow"/>
+  <polygon points="591,155 596,146 601,155" fill="#10b981"/>
+  <circle r="3.5" fill="#6ee7b7" filter="url(#glow)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M1076,240 L1076,188 Q1076,174 1062,174 L610,174 Q596,174 596,160 L596,152"/>
+  </circle>
+  <rect x="750" y="163" width="166" height="20" rx="10" fill="#0b1120" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="833" y="177" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#6ee7b7">loads emotion_model.pth</text>
+
+  <!-- Divider -->
+  <line x1="42" y1="202" x2="1158" y2="202" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Section Label 2: Offline Training -->
+  <text x="42" y="224" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#f59e0b">
+    ●  OFFLINE TRAINING PIPELINE (Colab / GPU)
+  </text>
+
+  <!-- Training Pills -->
+  <g transform="translate(42, 240)" font-family="'Segoe UI', sans-serif">
+    <rect x="0" y="0" width="196" height="54" rx="10" fill="#131e34" stroke="#334155"/>
+    <text x="98" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0">FER-2013 / RGB Data</text>
+    <text x="98" y="40" text-anchor="middle" font-size="10.5" fill="#94a3b8">7 raw emotions</text>
+
+    <path d="M196,27 L226,27" stroke="#64748b" stroke-width="1.8" class="flow-dash-slow"/>
+    <polygon points="224,23 231,27 224,31" fill="#94a3b8"/>
+
+    <rect x="232" y="0" width="196" height="54" rx="10" fill="#131e34" stroke="#334155"/>
+    <text x="330" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0">3-Class Remap</text>
+    <text x="330" y="40" text-anchor="middle" font-size="10.5" fill="#94a3b8">Neg / Neu / Pos</text>
+
+    <path d="M428,27 L458,27" stroke="#64748b" stroke-width="1.8" class="flow-dash-slow"/>
+    <polygon points="456,23 463,27 456,31" fill="#94a3b8"/>
+
+    <rect x="464" y="0" width="210" height="54" rx="10" fill="#131e34" stroke="#334155"/>
+    <text x="569" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0">Augment + Weights</text>
+    <text x="569" y="40" text-anchor="middle" font-size="10.5" fill="#94a3b8">CE Smooth / Focal Loss</text>
+
+    <path d="M674,27 L704,27" stroke="#64748b" stroke-width="1.8" class="flow-dash-slow"/>
+    <polygon points="702,23 709,27 702,31" fill="#94a3b8"/>
+
+    <rect x="710" y="0" width="206" height="54" rx="10" fill="#131e34" stroke="#334155"/>
+    <text x="813" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0">2-Stage AMP Train</text>
+    <text x="813" y="40" text-anchor="middle" font-size="10.5" fill="#94a3b8">Freeze Head → Fine-Tune</text>
+
+    <path d="M916,27 L946,27" stroke="#10b981" stroke-width="1.8" class="flow-dash-slow"/>
+    <polygon points="944,23 951,27 944,31" fill="#10b981"/>
+
+    <rect x="952" y="0" width="164" height="54" rx="10" fill="#112924" stroke="#10b981" stroke-width="1.3"/>
+    <text x="1034" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#6ee7b7">Best .pth</text>
+    <text x="1034" y="40" text-anchor="middle" font-size="10.5" fill="#a7f3d0">Macro-F1: 90.02%</text>
+  </g>
+</svg>
