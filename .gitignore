@@ -57,9 +57,7 @@ data/processed/
 *.tgz
 
 # ------------------------------------------------------------------------------
-# Model weights & checkpoints (emotion_model.pth is >100MB -> GitHub limit)
-# Use Git LFS or a GitHub Release / Google Drive link to share them instead.
-# ------------------------------------------------------------------------------
+# Model weights & checkpoints (use Git LFS, GitHub Releases, or Google Drive)
 dl_module/checkpoints/*
 !dl_module/checkpoints/.gitkeep
 *.pth

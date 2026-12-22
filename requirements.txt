@@ -5,6 +5,8 @@
 # Core Deep Learning & Machine Learning
 torch>=2.0.0
 torchvision>=0.15.0
+# Pinned for HSEmotion checkpoint state_dict key compatibility across Colab & local inference
+timm==0.9.16
 
 # Computer Vision & Real-Time Tracking
 opencv-python>=4.8.0
@@ -19,3 +21,8 @@ Pillow>=9.5.0
 # Utilities, Progress Bars & Visualization
 tqdm>=4.65.0
 matplotlib>=3.7.0
+
+# UI & Interactive Dashboard
+# Upper-bounded <1.61.0 because streamlit>=1.61 requires protobuf>=5.26.1, which conflicts with mediapipe==0.10.5 (protobuf<4)
+streamlit>=1.35.0,<1.61.0
+plotly>=5.20.0
